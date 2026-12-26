@@ -95,7 +95,7 @@ def project_create(request):
 
     return render(request, "todo/project_form.html", {"form": form, "is_new": True})
 
-
+@login_required
 def project_update(request, slug: str):
     project = get_object_or_404(Project, slug=slug)
     form = ProjectForm(request.POST or None, instance=project)
@@ -106,7 +106,7 @@ def project_update(request, slug: str):
 
     return render(request, "todo/project_form.html", {"form": form, "project": project, "is_new": False})
 
-
+@login_required
 def project_delete(request, slug: str):
     project = get_object_or_404(Project, slug=slug)
     if request.method == "POST":
@@ -117,7 +117,7 @@ def project_delete(request, slug: str):
 
     return render(request, "todo/confirm_delete.html", {"project": project})
 
-
+@login_required
 def task_create(request, slug: str):
     project = get_object_or_404(Project, slug=slug)
     form = TaskForm(request.POST or None, initial={"project": project})
@@ -144,7 +144,7 @@ def task_create(request, slug: str):
     context = {"form": form, "formset": formset, "project": project, "is_new": True}
     return render(request, "todo/task_form.html", context)
 
-
+@login_required
 def task_update(request, pk: int):
     task = get_object_or_404(Task.objects.select_related("project"), pk=pk)
     form = TaskForm(request.POST or None, instance=task)
@@ -159,7 +159,7 @@ def task_update(request, pk: int):
     context = {"form": form, "formset": formset, "task": task, "project": task.project, "is_new": False}
     return render(request, "todo/task_form.html", context)
 
-
+@login_required
 def task_delete(request, pk: int):
     task = get_object_or_404(Task.objects.select_related("project"), pk=pk)
     if request.method == "POST":
@@ -170,7 +170,7 @@ def task_delete(request, pk: int):
 
     return render(request, "todo/confirm_delete.html", {"task": task, "project": task.project})
 
-
+@login_required
 def task_toggle(request, pk: int):
     """Быстрое закрытие/переоткрытие задачи. Только POST — это меняет данные."""
     task = get_object_or_404(Task, pk=pk)
